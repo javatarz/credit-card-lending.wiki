@@ -21,10 +21,11 @@ We are building a **Credit Card Issuer System** that:
 
 | Component | Choice |
 |-----------|--------|
-| Language | Java 21 LTS |
-| Framework | Spring Boot 3.2.x |
-| Database | PostgreSQL 15.x (RDS) |
-| Build | Gradle (Kotlin DSL) |
+| Language | Java 25 LTS |
+| Framework | Spring Boot 4.x |
+| Database | PostgreSQL 16.x (RDS) |
+| Build | Gradle 9.x (Kotlin DSL) |
+| Migrations | Liquibase |
 | Infrastructure | Terraform |
 | Deployment | AWS ECS Fargate |
 
