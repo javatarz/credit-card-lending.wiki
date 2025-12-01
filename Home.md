@@ -1,1 +1,43 @@
-Welcome to the credit-card-lending wiki!
+# Credit Card Lending Platform
+
+Welcome to the Credit Card Lending Platform documentation.
+
+## Quick Links
+
+- [[Architecture]] - System architecture and design
+- [[Features]] - High-level features and epics
+- [[MVP]] - MVP scope and definition
+
+## Overview
+
+We are building a **Credit Card Issuer System** that:
+- Manages the full credit card application lifecycle
+- Makes lending decisions and owns credit risk
+- Integrates with an external processor for transaction handling
+- Handles billing, payments, and account management
+- Performs fraud detection using in-house ML
+
+## Tech Stack
+
+| Component | Choice |
+|-----------|--------|
+| Language | Java 21 LTS |
+| Framework | Spring Boot 3.2.x |
+| Database | PostgreSQL 15.x (RDS) |
+| Build | Gradle (Kotlin DSL) |
+| Infrastructure | Terraform |
+| Deployment | AWS ECS Fargate |
+
+## Documentation Structure
+
+| Type | Location |
+|------|----------|
+| ADRs | `docs/adr/` in repo |
+| Design docs | This Wiki |
+| API docs | Swagger (auto-generated) |
+| Epics/Stories | GitHub Issues |
+
+## Repository
+
+- [GitHub Repository](https://github.com/javatarz/credit-card-lending)
+- [Issues](https://github.com/javatarz/credit-card-lending/issues)
