@@ -7,6 +7,7 @@ Welcome to the Credit Card Lending Platform documentation.
 - [[Architecture]] - System architecture and design
 - [[Features]] - High-level features and epics
 - [[MVP]] - MVP scope and definition
+- [[Context-Documentation]] - Context system for intelligent Engineering (iE) tools
 
 ## Overview
 
@@ -31,12 +32,13 @@ We are building a **Credit Card Issuer System** that:
 
 ## Documentation Structure
 
-| Type | Location |
-|------|----------|
-| ADRs | `docs/adr/` in repo |
-| Design docs | This Wiki |
-| API docs | Swagger (auto-generated) |
-| Epics/Stories | GitHub Issues |
+| Type | Location | Audience |
+|------|----------|----------|
+| ADRs | `docs/adr/` in repo | Humans & iE tools |
+| Context docs | `docs/context/` in repo | iE tools (Claude Code) |
+| Design docs | This Wiki | Humans |
+| API docs | Swagger (auto-generated) | Humans & iE tools |
+| Epics/Stories | GitHub Issues | Humans & iE tools |
 
 ## Repository
 
