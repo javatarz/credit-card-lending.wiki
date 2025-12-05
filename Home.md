@@ -4,19 +4,24 @@ Welcome to the Credit Card Lending Platform documentation.
 
 ## Quick Links
 
+- [[intelligent-Engineering]] - What is iE and how we use it (start here!)
 - [[Architecture]] - System architecture and design
 - [[Features]] - High-level features and epics
 - [[MVP]] - MVP scope and definition
-- [[Context-Documentation]] - Context system for intelligent Engineering (iE) tools
+- [[Context-Documentation]] - Context system for iE tools
 
 ## Overview
 
-We are building a **Credit Card Issuer System** that:
+This repository demonstrates **[intelligent Engineering (iE)](https://sahaj.ai/intelligent-engineering/)** practices - a framework for AI-augmented software delivery across the entire SDLC.
+
+The **Credit Card Issuer System** serves as the learning vehicle:
 - Manages the full credit card application lifecycle
 - Makes lending decisions and owns credit risk
 - Integrates with an external processor for transaction handling
 - Handles billing, payments, and account management
 - Performs fraud detection using in-house ML
+
+See [[intelligent-Engineering]] for how we apply iE in this project.
 
 ## Tech Stack
 
