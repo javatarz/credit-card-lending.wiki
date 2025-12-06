@@ -116,6 +116,8 @@ This repository serves as a practical demonstration of iE techniques. Here's wha
 
 ## The iE Workflow in This Project
 
+We use **trunk-based development** - all work happens directly on `main`:
+
 ```mermaid
 flowchart TD
     subgraph "Story Lifecycle"
@@ -124,9 +126,8 @@ flowchart TD
         C --> D[Design Discussion]
         D --> E[TDD: Red-Green-Refactor]
         E --> F[Update Context Docs]
-        F --> G[Create PR]
-        G --> H[Human Review]
-        H --> I[Merge]
+        F --> G[Push to Main]
+        G --> H[Close Story]
     end
 
     subgraph "Context Layer"
@@ -138,7 +139,7 @@ flowchart TD
 
     subgraph "Human Accountability"
         D -.->|human decision| E
-        H -.->|human verification| I
+        E -.->|human verification| G
     end
 ```
 
@@ -150,6 +151,7 @@ flowchart TD
    - Story is assigned to the developer
 
 2. **Start development** (`/start-dev`)
+   - Ensure `main` is up to date
    - Claude Code reads context docs to understand the system
    - **Design discussion** - human and AI discuss approach before any code
    - Agreement reached on technical approach
@@ -158,17 +160,17 @@ flowchart TD
    - **Red**: Write a failing test (AI assists, human verifies)
    - **Green**: Write minimum code to pass (AI assists, human verifies)
    - **Refactor**: Clean up while staying green
-   - Commit after each cycle
+   - Commit after each cycle (small, frequent commits)
 
 4. **Update context** (`/update-context`)
    - Review what changed
    - Update relevant context docs
    - Commit with code changes
 
-5. **Create PR**
-   - AI drafts PR description
-   - Human reviews and submits
-   - Another human reviews before merge
+5. **Push to main**
+   - Run `./gradlew build` to verify
+   - Push directly to `main`
+   - Close the GitHub Issue
 
 ## Documentation Landscape
 
