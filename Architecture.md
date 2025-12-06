@@ -17,7 +17,7 @@ Key architectural decisions are documented as ADRs in the repository:
 |-----|-------|---------|
 | [ADR-001](https://github.com/javatarz/credit-card-lending/blob/main/docs/adr/ADR-001-modular-monolith.md) | Modular Monolith | Start with modular monolith, extractable boundaries |
 | [ADR-002](https://github.com/javatarz/credit-card-lending/blob/main/docs/adr/ADR-002-data-isolation.md) | Data Isolation | Separate PostgreSQL schemas for PCI compliance |
-| [ADR-003](https://github.com/javatarz/credit-card-lending/blob/main/docs/adr/ADR-003-technology-stack.md) | Technology Stack | Java 21, Spring Boot 3.2, PostgreSQL, Terraform |
+| [ADR-003](https://github.com/javatarz/credit-card-lending/blob/main/docs/adr/ADR-003-technology-stack.md) | Technology Stack | Java 25 LTS, Spring Boot 4.x, PostgreSQL 16, Terraform |
 | [ADR-004](https://github.com/javatarz/credit-card-lending/blob/main/docs/adr/ADR-004-fraud-module-extraction.md) | Fraud Module | Separate deployment for ML model serving |
 | [ADR-005](https://github.com/javatarz/credit-card-lending/blob/main/docs/adr/ADR-005-processor-simulation.md) | Processor Simulation | Mock processor for Visa/MC behavior |
 | [ADR-006](https://github.com/javatarz/credit-card-lending/blob/main/docs/adr/ADR-006-event-driven-communication.md) | Event Communication | Spring events internally, broker later |
@@ -43,6 +43,71 @@ credit-card-platform/
 │   └── events/            # Internal event definitions
 └── platform/
     └── api-gateway/       # API entry point
+```
+
+## System Architecture Diagram
+
+```mermaid
+flowchart TB
+    subgraph "API Layer"
+        GW[API Gateway]
+    end
+
+    subgraph "Feature Modules"
+        CUST[Customer]
+        APP[Application]
+        DEC[Decisioning]
+        ACCT[Account]
+        TXN[Transaction]
+        BILL[Billing]
+        PAY[Payment]
+    end
+
+    subgraph "Extractable Services"
+        FRAUD[Fraud Service]
+        PROC[Processor Sim]
+    end
+
+    subgraph "External Systems"
+        CB[Credit Bureau]
+        NETWORK[Card Network]
+    end
+
+    subgraph "Data Layer"
+        DB[(PostgreSQL)]
+    end
+
+    GW --> CUST & APP & ACCT & TXN & BILL & PAY
+    APP --> DEC
+    APP & TXN --> FRAUD
+    DEC --> CB
+    TXN --> PROC
+    PROC --> NETWORK
+    CUST & APP & ACCT & TXN & BILL & PAY --> DB
+    FRAUD --> DB
+```
+
+## Transaction Authorization Flow
+
+```mermaid
+sequenceDiagram
+    participant N as Card Network
+    participant P as Processor Sim
+    participant T as Transaction Module
+    participant F as Fraud Service
+    participant A as Account Module
+    participant DB as Database
+
+    N->>P: Authorization Request
+    P->>T: Forward Auth Request
+    T->>F: Get Fraud Score
+    F-->>T: Score + Recommendation
+    T->>A: Check Available Credit
+    A->>DB: Query Balance
+    DB-->>A: Current Balance
+    A-->>T: Credit Available/Denied
+    T-->>P: Approve/Decline
+    P-->>N: Authorization Response
 ```
 
 ## Data Architecture

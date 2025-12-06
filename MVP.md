@@ -12,17 +12,32 @@ This covers the complete credit card lifecycle in its simplest form.
 
 ## MVP User Journey
 
-```
-┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│  Register   │───▶│   Apply     │───▶│  Decision   │───▶│ Card Issued │
-│  (E01)      │    │  (E02)      │    │  (E03)      │    │  (E05)      │
-└─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
-                                                               │
-                                                               ▼
-┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│   Payment   │◀───│  Statement  │◀───│   Posted    │◀───│ Transaction │
-│   (E09)     │    │   (E08)     │    │   (E07)     │    │   (E06)     │
-└─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
+```mermaid
+flowchart LR
+    subgraph "Onboarding"
+        A[Register<br/>E01] --> B[Apply<br/>E02]
+    end
+
+    subgraph "Decision"
+        B --> C[Fraud Check<br/>E10]
+        C --> D[Decision<br/>E03]
+    end
+
+    subgraph "Account Setup"
+        D --> E[Account Created<br/>E04]
+        E --> F[Card Issued<br/>E05]
+    end
+
+    subgraph "Usage"
+        F --> G[Transaction<br/>E06]
+        G --> H[Fraud Check<br/>E11]
+        H --> I[Posted<br/>E07]
+    end
+
+    subgraph "Billing"
+        I --> J[Statement<br/>E08]
+        J --> K[Payment<br/>E09]
+    end
 ```
 
 ## MVP Epics

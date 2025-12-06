@@ -1,8 +1,6 @@
 # Context Documentation System
 
-> **intelligent Engineering (iE)** is a framework for leveraging AI throughout the entire Software Development Lifecycle. Rather than replacing the SDLC, iE applies AI assistance across all phases—research, analysis, design, build, test, deploy, and feedback—to reduce administrative overhead and empower teams to focus on strategy and creativity.
-
-This page describes the context documentation system optimized for intelligent Engineering tools like Claude Code to understand and work effectively with the codebase.
+This page describes the context documentation system - one of the key techniques used in [[intelligent-Engineering]] (iE) to help Claude Code understand and work effectively with the codebase.
 
 ## Purpose
 
@@ -54,6 +52,16 @@ docs/context/
 └── current-state.md      # What's built vs planned
 ```
 
+### Key Context Documents
+
+| Document | Purpose | Link |
+|----------|---------|------|
+| **Overview** | System architecture summary | [overview.md](https://github.com/javatarz/credit-card-lending/blob/main/docs/context/overview.md) |
+| **Conventions** | Code patterns and standards | [conventions.md](https://github.com/javatarz/credit-card-lending/blob/main/docs/context/conventions.md) |
+| **Testing** | TDD principles and test strategy | [testing.md](https://github.com/javatarz/credit-card-lending/blob/main/docs/context/testing.md) |
+| **Glossary** | Domain terminology | [glossary.md](https://github.com/javatarz/credit-card-lending/blob/main/docs/context/glossary.md) |
+| **Current State** | What's built vs planned | [current-state.md](https://github.com/javatarz/credit-card-lending/blob/main/docs/context/current-state.md) |
+
 ### When to Create New Files
 
 | Scenario | Action |
@@ -98,6 +106,7 @@ A story is **not complete** until context docs are updated for:
 
 ## Related
 
+- [[intelligent-Engineering]] - What is iE and how we use it
 - [[Architecture]] - Full system architecture
 - [[MVP]] - MVP scope definition
 - [CLAUDE.md](https://github.com/javatarz/credit-card-lending/blob/main/CLAUDE.md) - Project guidelines for Claude Code
