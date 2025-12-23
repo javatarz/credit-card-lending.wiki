@@ -97,7 +97,8 @@ This repository serves as a practical demonstration of iE techniques. Here's wha
 |------------|-------------------|--------|
 | **Context Primacy** | `docs/context/` - dense, factual docs optimized for LLM consumption | Done |
 | **Organizational codification** | `CLAUDE.md` - project-specific instructions Claude Code reads automatically | Done |
-| **Agentic workflows** | Slash commands: `/pickup`, `/start-dev`, `/update-context` | Done |
+| **Agentic workflows** | Slash commands (`/pickup`, `/start-dev`, `/update-context`) + model-invoked skills | Done |
+| **Wiki access for AI** | `wiki` skill - auto-clones wiki to `docs/wiki/`, auto-pulls before reads | Done |
 | **Specs-before-implementation** | Story template with acceptance criteria, tech notes, test cases | Done |
 | **TDD mindset** | Red-Green-Refactor workflow built into `/start-dev` | Done |
 | **Human review gates** | Design discussion before coding; PR review before merge | Done |
@@ -203,11 +204,13 @@ flowchart LR
 
 | Documentation | Location | Audience | Purpose |
 |---------------|----------|----------|---------|
-| Wiki | GitHub Wiki | Humans | Deep dives, rationale, diagrams |
+| Wiki | GitHub Wiki (online) / `docs/wiki/` (local clone) | Both | Deep dives, rationale, diagrams |
 | Context docs | `docs/context/` | LLMs | Dense facts, current state |
 | ADRs | `docs/adr/` | Both | Technical decisions |
 | Issues | GitHub Issues | Both | Epics, stories, tracking |
 | CLAUDE.md | Repository root | LLMs | Project-specific instructions |
+
+> **Note:** The `wiki` skill automatically clones the GitHub Wiki to `docs/wiki/` so Claude Code can read wiki content locally. Humans can browse the wiki online; AI tools read it from the local clone.
 
 ## Getting Started with iE
 

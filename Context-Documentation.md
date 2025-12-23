@@ -8,9 +8,11 @@ While this Wiki serves **human readers** with detailed design docs, diagrams, an
 
 | Documentation | Audience | Location | Purpose |
 |---------------|----------|----------|---------|
-| Wiki | Humans | GitHub Wiki | Deep dives, rationale, diagrams |
+| Wiki | Both | GitHub Wiki (online) / `docs/wiki/` (local) | Deep dives, rationale, diagrams |
 | Context docs | iE tools | `docs/context/` | Facts, current state, dense summaries |
 | ADRs | Both | `docs/adr/` | Technical decisions |
+
+> **Note:** The `wiki` skill auto-clones the GitHub Wiki to `docs/wiki/` so Claude Code can access wiki content. Humans browse online; AI reads locally.
 
 ## How It Works
 
