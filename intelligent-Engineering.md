@@ -126,26 +126,53 @@ flowchart TD
         A[GitHub Issue] -->|/pickup| B[Assign Story]
         B -->|/start-dev| C[Read Context Docs]
         C --> D[Design Discussion]
-        D --> E[TDD: Red-Green-Refactor]
+        D --> E[TDD Skill]
         E --> F[Update Context Docs]
         F --> G[Push to Main]
         G --> H[Close Story]
+    end
+
+    subgraph "Skills Layer"
+        T[tdd skill] -.->|enforces| E
+        R[review skill] -.->|quality gates| E
+        W[wiki skill] -.->|reads/writes| F
     end
 
     subgraph "Context Layer"
         J[CLAUDE.md] -.->|instructs| C
         K[docs/context/] -.->|informs| C
         K -.->|updated by| F
-        L[Story Template] -.->|structures| A
     end
 
-    subgraph "Human Accountability"
-        D -.->|human decision| E
-        E -.->|human verification| G
+    subgraph "Ad-hoc Usage"
+        P["implement X"] -->|activates| T
+        Q["review this"] -->|activates| R
     end
 ```
 
-### Step-by-Step
+### Model-Invoked Skills
+
+Skills activate automatically based on your request - no slash command needed:
+
+| Trigger | Skill | What Happens |
+|---------|-------|--------------|
+| "Implement feature X" | `tdd` | Red-Green-Refactor workflow activates |
+| "Fix this bug" | `tdd` | TDD workflow for the fix |
+| "Review this code" | `review` | Structured quality assessment |
+| "Quick fix" / "No TDD" | - | Bypasses TDD for trivial changes |
+
+### Review Modes
+
+Control how often you review during TDD:
+
+| Command | Mode | Review Point |
+|---------|------|--------------|
+| `use interactive` | Interactive (default) | After each Red-Green cycle |
+| `use batch-ac` | Batch AC | After each acceptance criterion |
+| `use batch-story` | Batch Story | After all criteria complete |
+| `use autonomous strict/normal/relaxed` | Autonomous | Agent reviews with threshold |
+
+### Step-by-Step (Formal Story Flow)
 
 1. **Pick up a story** (`/pickup`)
    - Claude Code fetches prioritized stories from GitHub Issues
@@ -158,11 +185,12 @@ flowchart TD
    - **Design discussion** - human and AI discuss approach before any code
    - Agreement reached on technical approach
 
-3. **TDD cycle**
+3. **TDD cycle** (via `tdd` skill)
    - **Red**: Write a failing test (AI assists, human verifies)
    - **Green**: Write minimum code to pass (AI assists, human verifies)
-   - **Refactor**: Clean up while staying green
+   - **Refactor**: Clean up while staying green (optionally invoke `review` skill)
    - Commit after each cycle (small, frequent commits)
+   - Change review mode anytime: `use batch-ac`, `use autonomous normal`, etc.
 
 4. **Update context** (`/update-context`)
    - Review what changed
@@ -172,7 +200,7 @@ flowchart TD
 5. **Push to main**
    - Run `./gradlew build` to verify
    - Push directly to `main`
-   - Close the GitHub Issue
+   - Issue auto-closes via `Closes #N` in final commit
 
 ## Documentation Landscape
 
@@ -241,7 +269,7 @@ Claude Code will:
 4. Facilitate design discussion
 5. Walk through Red-Green-Refactor cycles
 6. Prompt for context doc updates
-7. Help create the PR
+7. Push to main (trunk-based, no PRs)
 
 ### Key Files to Understand
 
@@ -276,6 +304,22 @@ A: Qualitatively: Are you spending less time on boilerplate? Is documentation st
 **Q: What if the context docs are wrong or outdated?**
 
 A: Update them! That's what `/update-context` is for. Context docs are living documents. If Claude Code gives bad advice because of stale context, fix the context.
+
+**Q: Can I use TDD without running /start-dev?**
+
+A: Yes. Just ask Claude to implement something ("implement feature X", "fix this bug") and the `tdd` skill activates automatically. Use `/start-dev` for formal story workflows; use ad-hoc prompts for quick tasks.
+
+**Q: How do I change review modes?**
+
+A: Say `use batch-ac`, `use batch-story`, or `use autonomous normal`. Default is `interactive`. See the Review Modes table above.
+
+**Q: How do I skip TDD for trivial changes?**
+
+A: Say "quick fix" or "no tdd". Use sparingly - TDD catches mistakes even in "trivial" changes.
+
+**Q: How does code review work?**
+
+A: Say "review this code" to get structured feedback (Blockers/Warnings/Suggestions). In autonomous TDD mode, review runs automatically with configurable strictness (strict/normal/relaxed).
 
 ## References
 
