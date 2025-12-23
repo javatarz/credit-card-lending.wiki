@@ -206,29 +206,18 @@ Control how often you review during TDD:
 
 ```mermaid
 flowchart LR
-    subgraph "Human-Focused"
-        A[GitHub Wiki]
-        B[GitHub Issues]
-    end
+    A[GitHub Wiki] -->|deep dives, rationale| H["👤 Human"]
+    B[GitHub Issues] -->|epics, stories| H
 
-    subgraph "LLM-Focused"
-        C[docs/context/]
-        D[CLAUDE.md]
-    end
+    E[docs/adr/] -->|technical decisions| H
+    E -->|technical decisions| I["🤖 LLM"]
+    F[Swagger API Docs] -->|API reference| H
+    F -->|API reference| I
+    G[README.md] -->|entry point| H
+    G -->|entry point| I
 
-    subgraph "Both"
-        E[docs/adr/]
-        F[Swagger API Docs]
-        G[README.md]
-    end
-
-    A -->|deep dives, rationale| Human
-    B -->|epics, stories| Human
-    C -->|facts, current state| LLM
-    D -->|project instructions| LLM
-    E -->|technical decisions| Both
-    F -->|API reference| Both
-    G -->|entry point| Both
+    C[docs/context/] -->|facts, current state| I
+    D[CLAUDE.md] -->|project instructions| I
 ```
 
 | Documentation | Location | Audience | Purpose |
