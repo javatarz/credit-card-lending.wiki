@@ -97,11 +97,12 @@ This repository serves as a practical demonstration of iE techniques. Here's wha
 |------------|-------------------|--------|
 | **Context Primacy** | `docs/context/` - dense, factual docs optimized for LLM consumption | Done |
 | **Organizational codification** | `CLAUDE.md` - project-specific instructions Claude Code reads automatically | Done |
-| **Agentic workflows** | Slash commands (`/pickup`, `/start-dev`, `/update-context`) + model-invoked skills | Done |
+| **Agentic workflows** | Slash commands (`/pickup`, `/start-dev`, `/update-context`) + model-invoked skills (`wiki`, `tdd`, `review`) | Done |
 | **Wiki access for AI** | `wiki` skill - auto-clones wiki to `docs/wiki/`, auto-pulls before reads | Done |
 | **Specs-before-implementation** | Story template with acceptance criteria, tech notes, test cases | Done |
-| **TDD mindset** | Red-Green-Refactor workflow built into `/start-dev` | Done |
-| **Human review gates** | Design discussion before coding; PR review before merge | Done |
+| **TDD mindset** | `tdd` skill - enforces Red-Green-Refactor; flexible review modes (interactive, batch, autonomous) | Done |
+| **Code review for AI** | `review` skill - structured feedback (Blockers/Warnings/Suggestions); configurable thresholds | Done |
+| **Human review gates** | Design discussion before coding; configurable review checkpoints in TDD skill | Done |
 | **Governance** | "Context Docs to Update" section in every story; Definition of Done | Done |
 | **Continuous evolution** | Context docs updated atomically with code changes | Done |
 
@@ -251,6 +252,8 @@ Claude Code will:
 | `docs/context/conventions.md` | Code patterns and standards |
 | `docs/context/testing.md` | TDD principles and test strategy |
 | `docs/context/current-state.md` | What's built vs planned |
+| `.claude/skills/tdd/SKILL.md` | TDD workflow with flexible review modes |
+| `.claude/skills/review/SKILL.md` | Code review with configurable thresholds |
 
 ## FAQ
 
