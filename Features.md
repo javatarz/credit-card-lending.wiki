@@ -66,7 +66,7 @@ For detailed epic information, see the GitHub Issues:
 
 Enable new customers to register and establish their identity in the system. Entry point for all credit card applicants.
 
-**Key Capabilities**: Registration, email verification, KYC data collection, SSN validation, address verification
+**Key Capabilities**: Registration, email verification, KYC data collection, SSN validation, address verification, profile management
 
 **GitHub Issue**: [#1](https://github.com/javatarz/credit-card-lending/issues/1)
 
