@@ -58,11 +58,11 @@ docs/context/
 
 | Document | Purpose | Link |
 |----------|---------|------|
-| **Overview** | System architecture summary | [overview.md](https://github.com/javatarz/credit-card-lending/blob/main/docs/context/overview.md) |
-| **Conventions** | Code patterns and standards | [conventions.md](https://github.com/javatarz/credit-card-lending/blob/main/docs/context/conventions.md) |
-| **Testing** | TDD principles and test strategy | [testing.md](https://github.com/javatarz/credit-card-lending/blob/main/docs/context/testing.md) |
-| **Glossary** | Domain terminology | [glossary.md](https://github.com/javatarz/credit-card-lending/blob/main/docs/context/glossary.md) |
-| **Current State** | What's built vs planned | [current-state.md](https://github.com/javatarz/credit-card-lending/blob/main/docs/context/current-state.md) |
+| **Overview** | System architecture summary | [overview.md](../../docs/context/overview.md) |
+| **Conventions** | Code patterns and standards | [conventions.md](../../docs/context/conventions.md) |
+| **Testing** | TDD principles and test strategy | [testing.md](../../docs/context/testing.md) |
+| **Glossary** | Domain terminology | [glossary.md](../../docs/context/glossary.md) |
+| **Current State** | What's built vs planned | [current-state.md](../../docs/context/current-state.md) |
 
 ### When to Create New Files
 
@@ -111,4 +111,4 @@ A story is **not complete** until context docs are updated for:
 - [[intelligent-Engineering]] - What is iE and how we use it
 - [[Architecture]] - Full system architecture
 - [[MVP]] - MVP scope definition
-- [CLAUDE.md](https://github.com/javatarz/credit-card-lending/blob/main/CLAUDE.md) - Project guidelines for Claude Code
+- [CLAUDE.md](../../CLAUDE.md) - Project guidelines for Claude Code

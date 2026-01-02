@@ -230,6 +230,16 @@ flowchart LR
 
 > **Note:** The `wiki` skill automatically clones the GitHub Wiki to `docs/wiki/` so Claude Code can read wiki content locally. Humans can browse the wiki online; AI tools read it from the local clone.
 
+## Screencasts
+
+Watch iE in action:
+
+| Video | Description |
+|-------|-------------|
+| [Codifying Engineering Culture](https://www.youtube.com/watch?v=oK0N7pQ5rIY&list=PLY67XcOB0u1QhUHMtg9C1ddx8CO2FAf8I) | How to encode your team's standards so AI follows them consistently |
+
+*[View the full playlist](https://www.youtube.com/playlist?list=PLY67XcOB0u1QhUHMtg9C1ddx8CO2FAf8I) for all iE videos.*
+
 ## Getting Started with iE
 
 ### Prerequisites

@@ -15,12 +15,12 @@ Key architectural decisions are documented as ADRs in the repository:
 
 | ADR | Title | Summary |
 |-----|-------|---------|
-| [ADR-001](https://github.com/javatarz/credit-card-lending/blob/main/docs/adr/ADR-001-modular-monolith.md) | Modular Monolith | Start with modular monolith, extractable boundaries |
-| [ADR-002](https://github.com/javatarz/credit-card-lending/blob/main/docs/adr/ADR-002-data-isolation.md) | Data Isolation | Separate PostgreSQL schemas for PCI compliance |
-| [ADR-003](https://github.com/javatarz/credit-card-lending/blob/main/docs/adr/ADR-003-technology-stack.md) | Technology Stack | Java 25 LTS, Spring Boot 4.x, PostgreSQL 16, Terraform |
-| [ADR-004](https://github.com/javatarz/credit-card-lending/blob/main/docs/adr/ADR-004-fraud-module-extraction.md) | Fraud Module | Separate deployment for ML model serving |
-| [ADR-005](https://github.com/javatarz/credit-card-lending/blob/main/docs/adr/ADR-005-processor-simulation.md) | Processor Simulation | Mock processor for Visa/MC behavior |
-| [ADR-006](https://github.com/javatarz/credit-card-lending/blob/main/docs/adr/ADR-006-event-driven-communication.md) | Event Communication | Spring events internally, broker later |
+| [ADR-001](../../docs/adr/ADR-001-modular-monolith.md) | Modular Monolith | Start with modular monolith, extractable boundaries |
+| [ADR-002](../../docs/adr/ADR-002-data-isolation.md) | Data Isolation | Separate PostgreSQL schemas for PCI compliance |
+| [ADR-003](../../docs/adr/ADR-003-technology-stack.md) | Technology Stack | Java 25 LTS, Spring Boot 4.x, PostgreSQL 16, Terraform |
+| [ADR-004](../../docs/adr/ADR-004-fraud-module-extraction.md) | Fraud Module | Separate deployment for ML model serving |
+| [ADR-005](../../docs/adr/ADR-005-processor-simulation.md) | Processor Simulation | Mock processor for Visa/MC behavior |
+| [ADR-006](../../docs/adr/ADR-006-event-driven-communication.md) | Event Communication | Spring events internally, broker later |
 
 ## Module Structure
 
